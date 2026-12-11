@@ -60,7 +60,15 @@
     .deck { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
     .slide { position: absolute; inset: 0; padding: clamp(20px, 3.5vh, 38px) clamp(20px, 5.4vw, 86px); display: flex; flex-direction: column; justify-content: center; overflow: hidden; opacity: 0; visibility: hidden; transform: translate3d(5%,0,0) scale(.985); filter: blur(5px); transition: opacity .58s ease, transform .72s cubic-bezier(.2,.78,.18,1), filter .65s ease, visibility .72s; }
     .slide.is-active { opacity: 1; visibility: visible; transform: translate3d(0,0,0) scale(1); filter: blur(0); z-index: 2; }
-    .slide.was-left { transform: translate3d(-5%,0,0) scale(.985); }
+    .slide:not(.is-active).from-left { transform: translate3d(-5%,0,0) scale(.985); }
+    .slide:not(.is-active).from-right { transform: translate3d(5%,0,0) scale(.985); }
+    .slide:not(.is-active).from-up { transform: translate3d(0,-5%,0) scale(.985); }
+    .slide:not(.is-active).from-down { transform: translate3d(0,5%,0) scale(.985); }
+    .slide.exit-left, .slide.exit-right, .slide.exit-up, .slide.exit-down { opacity: 0; visibility: hidden; z-index: 1; }
+    .slide.exit-left { transform: translate3d(-5%,0,0) scale(.985); }
+    .slide.exit-right { transform: translate3d(5%,0,0) scale(.985); }
+    .slide.exit-up { transform: translate3d(0,-5%,0) scale(.985); }
+    .slide.exit-down { transform: translate3d(0,5%,0) scale(.985); }
     .slide::before { content: ""; position: absolute; width: min(42vw, 560px); aspect-ratio: 1; right: -12%; top: -42%; border: 1px solid rgba(113,222,208,.08); border-radius: 50%; box-shadow: 0 0 0 44px rgba(113,222,208,.018), 0 0 0 90px rgba(113,222,208,.014); pointer-events: none; }
     .slide-inner { width: min(100%, 1320px); max-height: 100%; margin: auto; position: relative; z-index: 1; }
     .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--lime); font: 10px var(--mono); letter-spacing: .17em; text-transform: uppercase; margin: 0 0 14px; }
@@ -260,11 +268,24 @@
       .brand-copy span { font-size: 7px; }
       .top-link { display: none; }
       .cv-btn { padding: 8px 11px; font-size: 8px; }
-      .slide { padding: 16px 17px; }
+      .slide { padding: 16px 17px; justify-content: flex-start; }
+      .slide-inner { margin: 0 auto; width: 100%; }
       h2 { font-size: clamp(29px, 8vw, 42px); margin-bottom: 15px; }
       .section-head { margin-bottom: 14px; }
-      .hero-grid { grid-template-columns: 1fr .72fr; gap: 12px; }
-      .hero-title { font-size: clamp(43px, 11vw, 68px); }
+      .hero-grid { grid-template-columns: minmax(0, 1fr) 112px; gap: 10px; align-items: start; }
+      .hero-title { font-size: clamp(36px, 10.5vw, 43px); line-height: .9; }
+      .hero-visual { width: 100%; max-width: 112px; margin-top: 76px; }
+      .portrait-frame { border-radius: 42% 42% 13px 13px; box-shadow: 8px 10px 0 rgba(196,243,106,.05), var(--shadow); }
+      .portrait-tag { position: static; width: calc(100% + 10px); margin: 8px 0 0 -5px; padding: 7px 8px; }
+      .portrait-tag b { font-size: 9px; }
+      .portrait-tag small { display: block; font-size: 6px; line-height: 1.4; }
+      .orbit { width: 116%; left: -8%; top: -5%; }
+      .hero-kicker { font-size: 7px; line-height: 1.45; letter-spacing: .09em; }
+      .hero-sub { font-size: 9px; line-height: 1.45; }
+      .hero-meta { gap: 8px; margin-top: 13px; }
+      .hero-meta div { padding-left: 8px; }
+      .hero-meta strong { font-size: 14px; }
+      .hero-meta span { font-size: 6px; }
       .hero-kicker { font-size: 8px; margin-bottom: 13px; }
       .hero-sub { font-size: 10px; line-height: 1.5; margin: 13px 0; }
       .hero-meta { gap: 10px; margin-top: 17px; }
@@ -374,8 +395,9 @@
       .arrow { width: 30px; height: 30px; }
     }
     @media (max-width: 390px) {
-      .hero-grid { grid-template-columns: 1fr .62fr; }
-      .hero-title { font-size: 41px; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr) 100px; gap: 7px; }
+      .hero-visual { max-width: 100px; margin-top: 82px; }
+      .hero-title { font-size: 36px; }
       .hero-sub { font-size: 9px; }
       .profile-side { grid-template-columns: repeat(2,1fr); }
       .metric { min-height: 60px; }
@@ -601,11 +623,16 @@
     </main>
 
     <footer class="footer">
-      <div class="footer-note">Use ← → keys or swipe to navigate</div>
+      <div class="footer-note">Use ← → ↑ ↓ keys or swipe in any direction</div>
       <div class="pager">
         <div class="pager-number"><b id="currentNumber">01</b> <span>/ 13</span></div>
         <nav class="dots" id="dots" aria-label="Choose a slide"></nav>
-        <div class="controls"><button class="arrow" id="prev" aria-label="Previous slide" title="Previous slide">←</button><button class="arrow" id="next" aria-label="Next slide" title="Next slide">→</button></div>
+        <div class="controls">
+          <button class="arrow" id="prevUp" aria-label="Previous slide (up)" title="Previous slide">↑</button>
+          <button class="arrow" id="prev" aria-label="Previous slide (left)" title="Previous slide">←</button>
+          <button class="arrow" id="nextDown" aria-label="Next slide (down)" title="Next slide">↓</button>
+          <button class="arrow" id="next" aria-label="Next slide (right)" title="Next slide">→</button>
+        </div>
       </div>
       <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
     </footer>
@@ -619,56 +646,86 @@
       const progress = document.getElementById('progress');
       const prev = document.getElementById('prev');
       const next = document.getElementById('next');
+      const prevUp = document.getElementById('prevUp');
+      const nextDown = document.getElementById('nextDown');
       let active = 0;
       let wheelLock = false;
       let touchStartX = 0;
       let touchStartY = 0;
       const total = slides.length;
+      const motionClasses = ['from-left','from-right','from-up','from-down','exit-left','exit-right','exit-up','exit-down','was-left'];
+      const opposite = { left: 'right', right: 'left', up: 'down', down: 'up' };
 
       slides.forEach((slide, index) => {
         const dot = document.createElement('button');
         dot.className = 'dot';
         dot.type = 'button';
         dot.setAttribute('aria-label', `Go to slide ${index + 1}: ${slide.getAttribute('aria-label')}`);
-        dot.addEventListener('click', () => goTo(index));
+        dot.addEventListener('click', () => goTo(index, index > active ? 'left' : 'right'));
         dotsRoot.appendChild(dot);
       });
       const dots = Array.from(dotsRoot.querySelectorAll('.dot'));
 
-      function goTo(index) {
+      function clearMotion(slide) {
+        slide.classList.remove(...motionClasses);
+      }
+      function goTo(index, exitDirection = 'left') {
         const target = Math.max(0, Math.min(total - 1, index));
         if (target === active) return;
-        const old = active;
-        slides[old].classList.remove('is-active');
-        slides[old].setAttribute('aria-hidden', 'true');
-        slides[old].classList.toggle('was-left', target > old);
+        const oldSlide = slides[active];
+        const nextSlide = slides[target];
+        const exit = ['left','right','up','down'].includes(exitDirection) ? exitDirection : (target > active ? 'left' : 'right');
+        const enter = opposite[exit];
+
+        clearMotion(oldSlide);
+        oldSlide.classList.remove('is-active');
+        oldSlide.setAttribute('aria-hidden', 'true');
+        oldSlide.classList.add(`exit-${exit}`);
+
+        clearMotion(nextSlide);
+        nextSlide.classList.add(`from-${enter}`);
+        void nextSlide.offsetWidth;
         active = target;
-        slides[active].classList.remove('was-left');
-        slides[active].classList.add('is-active');
-        slides[active].setAttribute('aria-hidden', 'false');
+        nextSlide.classList.add('is-active');
+        nextSlide.setAttribute('aria-hidden', 'false');
+
         currentNumber.textContent = String(active + 1).padStart(2, '0');
         progress.style.width = `${((active + 1) / total) * 100}%`;
         dots.forEach((dot, i) => dot.setAttribute('aria-current', i === active ? 'true' : 'false'));
         prev.disabled = active === 0;
+        prevUp.disabled = active === 0;
         next.disabled = active === total - 1;
+        nextDown.disabled = active === total - 1;
         history.replaceState(null, '', `#slide-${active + 1}`);
       }
-      function goBy(delta) { goTo(active + delta); }
-      prev.addEventListener('click', () => goBy(-1));
-      next.addEventListener('click', () => goBy(1));
-      document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); goTo(Number(el.dataset.go)); }));
+      function goBy(delta, exitDirection) { goTo(active + delta, exitDirection); }
+      prev.addEventListener('click', () => goBy(-1, 'right'));
+      prevUp.addEventListener('click', () => goBy(-1, 'down'));
+      nextDown.addEventListener('click', () => goBy(1, 'up'));
+      next.addEventListener('click', () => goBy(1, 'left'));
+      document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', e => {
+        e.preventDefault();
+        const target = Number(el.dataset.go);
+        goTo(target, target > active ? 'left' : 'right');
+      }));
       document.addEventListener('keydown', e => {
-        if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); goBy(1); }
-        if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); goBy(-1); }
-        if (e.key === 'Home') { e.preventDefault(); goTo(0); }
-        if (e.key === 'End') { e.preventDefault(); goTo(total - 1); }
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); goBy(1, 'left'); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goBy(-1, 'right'); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); goBy(1, 'up'); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); goBy(-1, 'down'); }
+        else if (e.key === 'Home') { e.preventDefault(); goTo(0, 'right'); }
+        else if (e.key === 'End') { e.preventDefault(); goTo(total - 1, 'left'); }
       });
       document.getElementById('deck').addEventListener('wheel', e => {
-        if (Math.abs(e.deltaY) < 18 && Math.abs(e.deltaX) < 18) return;
+        const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+        const amount = horizontal ? e.deltaX : e.deltaY;
+        if (Math.abs(amount) < 18) return;
         e.preventDefault();
         if (wheelLock) return;
         wheelLock = true;
-        goBy((e.deltaY || e.deltaX) > 0 ? 1 : -1);
+        if (horizontal) goBy(amount > 0 ? 1 : -1, amount > 0 ? 'left' : 'right');
+        else goBy(amount > 0 ? 1 : -1, amount > 0 ? 'up' : 'down');
         setTimeout(() => { wheelLock = false; }, 850);
       }, { passive: false });
       const deck = document.getElementById('deck');
@@ -676,7 +733,9 @@
       deck.addEventListener('touchend', e => {
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.15) goBy(dx < 0 ? 1 : -1);
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 48) return;
+        if (Math.abs(dx) > Math.abs(dy) * 1.15) goBy(dx < 0 ? 1 : -1, dx < 0 ? 'left' : 'right');
+        else if (Math.abs(dy) > Math.abs(dx) * 1.15) goBy(dy < 0 ? 1 : -1, dy < 0 ? 'up' : 'down');
       }, { passive: true });
       const hashMatch = location.hash.match(/^#slide-(\d+)$/);
       const startAt = hashMatch ? Number(hashMatch[1]) - 1 : 0;
@@ -685,7 +744,9 @@
       progress.style.width = `${(1 / total) * 100}%`;
       dots.forEach((dot, i) => dot.setAttribute('aria-current', i === 0 ? 'true' : 'false'));
       prev.disabled = true;
+      prevUp.disabled = true;
       next.disabled = total <= 1;
+      nextDown.disabled = total <= 1;
       if (startAt > 0 && startAt < total) {
         slides[0].classList.remove('is-active');
         slides[0].setAttribute('aria-hidden', 'true');
