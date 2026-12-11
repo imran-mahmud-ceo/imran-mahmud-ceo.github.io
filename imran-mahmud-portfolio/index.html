@@ -60,10 +60,11 @@
     .deck { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
     .slide { position: absolute; inset: 0; padding: clamp(20px, 3.5vh, 38px) clamp(20px, 5.4vw, 86px); display: flex; flex-direction: column; justify-content: center; overflow: hidden; opacity: 0; visibility: hidden; transform: translate3d(5%,0,0) scale(.985); filter: blur(5px); transition: opacity .58s ease, transform .72s cubic-bezier(.2,.78,.18,1), filter .65s ease, visibility .72s; }
     .slide.is-active { opacity: 1; visibility: visible; transform: translate3d(0,0,0) scale(1); filter: blur(0); z-index: 2; }
-    .slide:not(.is-active).from-left { transform: translate3d(-5%,0,0) scale(.985); }
-    .slide:not(.is-active).from-right { transform: translate3d(5%,0,0) scale(.985); }
-    .slide:not(.is-active).from-up { transform: translate3d(0,-5%,0) scale(.985); }
-    .slide:not(.is-active).from-down { transform: translate3d(0,5%,0) scale(.985); }
+    .slide.from-left { transform: translate3d(-5%,0,0) scale(.985); }
+    .slide.from-right { transform: translate3d(5%,0,0) scale(.985); }
+    .slide.from-up { transform: translate3d(0,-5%,0) scale(.985); }
+    .slide.from-down { transform: translate3d(0,5%,0) scale(.985); }
+    .slide.from-left.is-active, .slide.from-right.is-active, .slide.from-up.is-active, .slide.from-down.is-active { transform: translate3d(0,0,0) scale(1); }
     .slide.exit-left, .slide.exit-right, .slide.exit-up, .slide.exit-down { opacity: 0; visibility: hidden; z-index: 1; }
     .slide.exit-left { transform: translate3d(-5%,0,0) scale(.985); }
     .slide.exit-right { transform: translate3d(5%,0,0) scale(.985); }
