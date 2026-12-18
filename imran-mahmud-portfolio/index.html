@@ -153,7 +153,6 @@
     .edu-content p { color: var(--muted); font-size: 10px; line-height: 1.45; margin: 0; }
     .edu-result { display: flex; justify-content: space-between; gap: 8px; padding-top: 10px; margin-top: auto; border-top: 1px solid var(--line); font: 9px var(--mono); color: #e6efdf; }
     .edu-result span:last-child { color: var(--muted-2); text-align: right; }
-    .education-foot { color: var(--muted-2); margin-top: 13px; font: 9px var(--mono); letter-spacing: .04em; }
 
     /* 04 — Skills */
     .skills-layout { display: grid; grid-template-columns: 1.45fr .75fr; gap: 16px; }
@@ -190,20 +189,23 @@
     .feature-card li { color: #cfddd7; font-size: 10px; line-height: 1.45; padding-left: 15px; position: relative; }
     .feature-card li::before { content: "↳"; color: var(--aqua); position: absolute; left: 0; }
 
-    /* 09 — Achievements */
-    .achievement-grid { display: grid; grid-template-columns: .92fr 1.08fr; gap: 15px; }
-    .achievement-main { padding: clamp(21px, 3vw, 38px); display: flex; flex-direction: column; justify-content: space-between; min-height: 270px; background: linear-gradient(145deg, rgba(196,243,106,.14), rgba(17,43,52,.8) 58%); }
-    .achievement-main .big-number { font: 600 clamp(55px,8vw,100px)/.9 var(--head); letter-spacing: -.09em; color: var(--lime); }
-    .achievement-main h3 { font-size: 21px; margin: 10px 0 5px; }
-    .achievement-main p { color: var(--muted); font-size: 11px; line-height: 1.55; margin: 0; }
-    .achievement-side { display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 8px; }
-    .achievement-item { padding: 10px 14px; display: flex; align-items: center; gap: 12px; min-height: 0; }
-    .achievement-item h3 { font-size: 11px; line-height: 1.2; }
-    .achievement-item p { font-size: 8px; line-height: 1.35; }
-    .achievement-icon { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px; display: grid; place-items: center; color: var(--lime); background: rgba(196,243,106,.09); border: 1px solid rgba(196,243,106,.2); font-size: 18px; }
-    .achievement-item h3 { font-size: 13px; margin: 0 0 4px; }
-    .achievement-item p { color: var(--muted); font-size: 9px; line-height: 1.45; margin: 0; }
-    .credential-note { margin-top: 12px; font: 9px var(--mono); color: var(--muted-2); }
+    /* 09 — Certificates & achievements */
+    .certificates-layout { display: grid; gap: 17px; }
+    .certificate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .certificate-card { position: relative; overflow: hidden; min-width: 0; padding: clamp(15px,2vw,24px); display: grid; grid-template-columns: 58px minmax(0,1fr); gap: 15px; align-items: center; }
+    .certificate-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg,var(--lime),var(--aqua)); opacity: .8; }
+    .certificate-emblem { width: 54px; height: 54px; display: grid; place-items: center; border: 1px solid rgba(196,243,106,.35); border-radius: 16px; background: rgba(196,243,106,.07); color: var(--lime); font: 600 17px var(--head); letter-spacing: -.05em; }
+    .certificate-copy { min-width: 0; }
+    .certificate-kicker { color: var(--lime); font: 8px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .certificate-copy h3 { color: var(--paper); font: 600 clamp(14px,1.5vw,19px)/1.18 var(--head); margin: 8px 0 5px; letter-spacing: -.035em; }
+    .certificate-copy p { color: var(--muted); font-size: 9px; line-height: 1.4; margin: 0 0 10px; }
+    .certificate-number { color: var(--muted-2); font: 7px var(--mono); letter-spacing: .12em; }
+    .additional-recognition { border-top: 1px solid var(--line); padding-top: 12px; }
+    .additional-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted-2); font: 8px var(--mono); letter-spacing: .13em; text-transform: uppercase; margin-bottom: 10px; }
+    .additional-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 9px; }
+    .additional-item { padding: 11px 12px; border: 1px solid rgba(197,228,218,.1); border-radius: 12px; background: rgba(255,255,255,.025); min-width: 0; }
+    .additional-item strong { display: block; color: var(--paper); font: 600 11px/1.25 var(--head); margin-bottom: 4px; }
+    .additional-item span { display: block; color: var(--muted); font-size: 8px; line-height: 1.35; }
 
     /* 10 — Soft skills */
     .language-layout { display: grid; grid-template-columns: .7fr 1.3fr; gap: 16px; }
@@ -315,8 +317,7 @@
       .edu-content h3 { font-size: 12px; }
       .edu-content p { font-size: 8px; }
       .edu-result { font-size: 7px; padding-top: 7px; }
-      .education-foot { font-size: 7px; margin-top: 8px; }
-      .skills-layout { grid-template-columns: 1fr; gap: 8px; }
+        .skills-layout { grid-template-columns: 1fr; gap: 8px; }
       .skill-groups { gap: 7px; }
       .skill-card { padding: 11px; }
       .skill-card h3 { font-size: 10px; margin-bottom: 8px; }
@@ -335,23 +336,26 @@
       .project-points li { font-size: 9px; line-height: 1.4; padding-left: 13px; }
       .project-points li::before { top: 5px; width: 4px; height: 4px; }
       .project-repo { margin-top: 10px; }
-      .two-up { grid-template-columns: 1fr 1fr; gap: 8px; }
-      .feature-card { padding: 12px; }
-      .feature-card .card-mark { font-size: 8px; }
-      .feature-card h3 { font-size: 14px; margin: 8px 0; }
-      .feature-card p { font-size: 8px; line-height: 1.45; margin-bottom: 8px; }
-      .feature-card ul { gap: 6px; margin-top: 8px; }
-      .feature-card li { font-size: 8px; line-height: 1.35; }
-      .achievement-grid { grid-template-columns: 1fr 1.1fr; gap: 8px; }
-      .achievement-main { padding: 14px; min-height: 0; }
-      .achievement-main .big-number { font-size: 51px; }
-      .achievement-main h3 { font-size: 14px; }
-      .achievement-main p { font-size: 8px; }
-      .achievement-item { padding: 9px; gap: 8px; }
-      .achievement-icon { width: 27px; height: 27px; flex-basis: 27px; font-size: 12px; }
-      .achievement-item h3 { font-size: 9px; }
-      .achievement-item p { font-size: 7px; }
-      .credential-note { font-size: 7px; margin-top: 7px; }
+      .two-up { grid-template-columns: 1fr 1fr; gap: 7px; }
+      .feature-card { padding: 9px; }
+      .feature-card .card-mark { font-size: 6px; letter-spacing: .05em; }
+      .feature-card h3 { font-size: 10px; line-height: 1.2; margin: 6px 0; }
+      .feature-card p { font-size: 6.5px; line-height: 1.3; margin-bottom: 5px; }
+      .feature-card ul { gap: 4px; margin-top: 5px; }
+      .feature-card li { font-size: 6px; line-height: 1.25; }
+      .certificate-grid { grid-template-columns: 1fr 1fr; gap: 7px; }
+      .certificate-card { padding: 9px; grid-template-columns: 30px minmax(0,1fr); gap: 7px; border-radius: 13px; }
+      .certificate-emblem { width: 29px; height: 29px; border-radius: 9px; font-size: 9px; }
+      .certificate-kicker { font-size: 5.5px; letter-spacing: .04em; }
+      .certificate-copy h3 { font-size: 9px; line-height: 1.2; margin: 5px 0 3px; }
+      .certificate-copy p { font-size: 6px; line-height: 1.3; margin-bottom: 5px; }
+      .certificate-number { font-size: 5px; letter-spacing: .06em; }
+      .additional-recognition { padding-top: 7px; }
+      .additional-head { font-size: 6px; margin-bottom: 6px; }
+      .additional-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; }
+      .additional-item { padding: 7px; }
+      .additional-item strong { font-size: 8px; }
+      .additional-item span { font-size: 6px; line-height: 1.25; }
       .language-layout { grid-template-columns: .8fr 1.2fr; gap: 8px; }
       .language-card, .interpersonal-card { padding: 12px; }
       .language-card h3, .interpersonal-card h3 { font-size: 12px; margin-bottom: 9px; }
@@ -416,6 +420,140 @@
       .feature-card { padding: 18px; }
       .achievement-main { min-height: 220px; }
     }
+
+    @media (min-width: 651px) and (max-height: 900px) {
+      :root { --header-h: 58px; --footer-h: 60px; }
+      .slide { padding: 10px clamp(26px,4vw,60px); }
+      .section-head { margin-bottom: 10px; }
+      .eyebrow { margin-bottom: 7px; font-size: 9px; }
+      h2 { font-size: clamp(30px,3.15vw,46px); margin-bottom: 8px; }
+      .hero-grid { grid-template-columns: minmax(0,1.12fr) minmax(230px,.88fr); gap: clamp(22px,4vw,52px); }
+      .hero-title { font-size: clamp(58px,6vw,84px); }
+      .hero-kicker { margin-bottom: 10px; font-size: 9px; }
+      .hero-sub { font-size: 12px; line-height: 1.5; margin: 12px 0; }
+      .hero-meta { margin-top: 15px; gap: 12px; }
+      .hero-meta strong { font-size: 16px; }
+      .hero-visual { width: min(100%,300px); }
+      .portrait-tag { right: -10px; bottom: 15px; padding: 8px 11px; }
+      .profile-grid { gap: 12px; }
+      .objective { padding: 18px; }
+      .objective p { font-size: 12px; line-height: 1.5; }
+      .accent-line { margin: 12px 0; }
+      .profile-side { gap: 8px; }
+      .metric { min-height: 78px; padding: 12px; }
+      .metric strong { font-size: 27px; }
+      .metric span { font-size: 8px; }
+      .profile-note { padding: 10px 12px; }
+      .profile-note b { font-size: 11px; }
+      .profile-note span { font-size: 8px; }
+      .edu-image { height: clamp(82px,11vh,105px); }
+      .edu-content { padding: 9px 10px; gap: 4px; }
+      .edu-content h3 { font-size: 14px; }
+      .edu-content p { font-size: 8px; }
+      .edu-result { font-size: 8px; padding-top: 7px; }
+      .skill-card { padding: 11px 12px; }
+      .skill-card h3 { font-size: 11px; margin-bottom: 7px; }
+      .interest-card { padding: 13px; }
+      .interest-list { gap: 6px; }
+      .interest-list li { font-size: 9px; }
+      .project-index { font-size: clamp(64px,8vw,100px); }
+      .project-title { font-size: clamp(32px,3.35vw,46px); }
+      .project-stack { margin: 12px 0; }
+      .project-panel { padding: 14px; }
+      .project-panel h3 { margin-bottom: 10px; font-size: 12px; }
+      .project-points { gap: 7px; }
+      .project-points li { font-size: 9px; line-height: 1.4; }
+      .feature-card { padding: 14px; }
+      .feature-card h3 { font-size: clamp(15px,1.45vw,19px); margin: 8px 0; }
+      .feature-card p { font-size: 8.5px; line-height: 1.4; margin-bottom: 5px; }
+      .feature-card ul { margin-top: 6px; gap: 5px; }
+      .feature-card li { font-size: 8px; line-height: 1.3; }
+      .certificate-grid { gap: 12px; }
+      .certificate-card { padding: 14px; grid-template-columns: 46px minmax(0,1fr); gap: 11px; }
+      .certificate-emblem { width: 44px; height: 44px; border-radius: 13px; font-size: 14px; }
+      .certificate-copy h3 { font-size: 15px; margin: 6px 0 4px; }
+      .certificate-copy p { font-size: 8px; margin-bottom: 7px; }
+      .additional-recognition { padding-top: 9px; }
+      .additional-head { margin-bottom: 7px; }
+      .additional-grid { gap: 7px; }
+      .additional-item { padding: 8px 9px; }
+      .additional-item strong { font-size: 9px; }
+      .additional-item span { font-size: 7px; }
+      .language-card, .interpersonal-card { padding: 14px; }
+      .language-card h3, .interpersonal-card h3 { margin-bottom: 9px; }
+      .language-row { padding: 7px 0; }
+      .strength { padding: 8px; }
+      .personal-card { padding: 13px 15px; }
+      .personal-row { padding: 6px 0; }
+      .address-box { padding: 10px 0; }
+      .address-box p { font-size: 9px; }
+      .contact-layout { gap: 24px; }
+      .contact-item { padding: 11px; }
+      .reference-card { padding: 14px; }
+      .reference-role { margin-bottom: 9px; }
+      .reference-contact { margin-top: 9px; }
+    }
+    @media (min-width: 651px) and (max-height: 740px) {
+      :root { --header-h: 52px; --footer-h: 54px; }
+      .slide { padding-top: 7px; padding-bottom: 7px; }
+      .section-head { margin-bottom: 7px; }
+      h2 { font-size: clamp(27px,2.8vw,39px); }
+      .hero-title { font-size: clamp(52px,5.3vw,68px); }
+      .hero-visual { width: min(100%,250px); }
+      .hero-sub { font-size: 10px; margin: 9px 0; }
+      .hero-meta { margin-top: 10px; gap: 9px; }
+      .objective { padding: 13px; }
+      .objective p { font-size: 10px; line-height: 1.4; }
+      .metric { min-height: 65px; padding: 9px; }
+      .metric strong { font-size: 22px; }
+      .profile-note { padding: 8px 10px; }
+      .edu-image { height: 74px; }
+      .edu-content { padding: 7px 8px; }
+      .edu-content h3 { font-size: 12px; }
+      .edu-content p { font-size: 7px; }
+      .project-index { font-size: 60px; }
+      .project-title { font-size: 31px; }
+      .project-panel { padding: 10px; }
+      .project-points { gap: 5px; }
+      .project-points li { font-size: 8px; }
+      .feature-card { padding: 10px; }
+      .feature-card h3 { font-size: 14px; }
+      .feature-card li { font-size: 7px; }
+      .certificate-card { padding: 10px; grid-template-columns: 36px minmax(0,1fr); gap: 8px; }
+      .certificate-emblem { width: 34px; height: 34px; font-size: 11px; border-radius: 10px; }
+      .certificate-kicker { font-size: 6px; }
+      .certificate-copy h3 { font-size: 12px; }
+      .certificate-copy p { font-size: 7px; }
+      .certificate-number { font-size: 6px; }
+      .additional-item { padding: 6px 7px; }
+      .additional-item strong { font-size: 8px; }
+      .additional-item span { font-size: 6px; }
+      .personal-card { padding: 10px; }
+      .personal-row { padding: 4px 0; }
+      .address-box { padding: 7px 0; }
+      .address-box p { font-size: 7px; }
+      .contact-item { padding: 8px; }
+      .reference-card { padding: 10px; }
+      .reference-detail { font-size: 7px; }
+    }
+
+
+    @media (max-width: 650px) and (max-height: 740px) {
+      :root { --header-h: 50px; --footer-h: 52px; }
+      .slide { padding-top: 9px; padding-bottom: 9px; }
+      .section-head { margin-bottom: 7px; }
+      h2 { font-size: clamp(25px,6.8vw,34px); }
+      .certificate-card { padding: 7px; grid-template-columns: 26px minmax(0,1fr); gap: 6px; }
+      .certificate-emblem { width: 25px; height: 25px; font-size: 8px; }
+      .certificate-copy h3 { font-size: 8px; }
+      .certificate-copy p { font-size: 5.5px; }
+      .additional-item { padding: 6px; }
+      .additional-item strong { font-size: 7px; }
+      .additional-item span { font-size: 5.5px; }
+      .objective { padding: 13px; }
+      .objective p { font-size: 10px; line-height: 1.45; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
     }
@@ -431,7 +569,7 @@
       </a>
       <div class="top-actions">
         <a class="top-link" href="https://github.com/imran-mahmud-ceo" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a class="cv-btn" href="assets/Imran-Mahmud-CV.pdf" download>Download CV ↓</a>
+        <a class="cv-btn" href="assets/Imran-Mahmud-CV.pdf?v=20261218-3" download="Imran-Mahmud-CV.pdf">Download CV ↓</a>
       </div>
     </header>
 
@@ -484,7 +622,6 @@
             <article class="panel edu-card"><div class="edu-image"><img src="assets/notre-dame-college.webp" alt="Notre Dame College entrance" /></div><div class="edu-content"><span class="edu-degree">Higher Secondary · HSC</span><h3>Notre Dame College</h3><p>Dhaka, Bangladesh</p><div class="edu-result"><span>GPA 5.00 / 5.00</span><span>2021</span></div><p>Duration: 2 years</p></div></article>
             <article class="panel edu-card"><div class="edu-image"><img class="edu-focus-top" src="assets/pabna-zilla-school.webp" alt="Pabna Zilla School building" /></div><div class="edu-content"><span class="edu-degree">Secondary · SSC</span><h3>Pabna Zilla School</h3><p>Pabna, Bangladesh</p><div class="edu-result"><span>GPA 5.00 / 5.00</span><span>2019</span></div><p>Duration: 2 years</p></div></article>
           </div>
-          <p class="education-foot">Academic results and years are reproduced from the supplied CV. Campus photographs were supplied with the portfolio brief.</p>
         </div>
       </section>
 
@@ -536,7 +673,7 @@
           <div class="section-head"><div><p class="eyebrow">05 / Beyond coursework</p><h2>Research & <em>engagement.</em></h2></div><span class="section-count">RESEARCH · SERVICE</span></div>
           <div class="two-up">
             <article class="panel feature-card"><span class="card-mark">PUBLISHED RESEARCH · CO-AUTHOR</span><h3>Explainable Lightweight Deep Learning for Plant Leaf Disease Detection Using MobileNet and Grad-CAM</h3><p>Co-author · IEEE CSDE 2026</p><ul><li>Presented at the 11th IEEE Asia-Pacific Conference on Computer Science and Data Engineering (CSDE 2026).</li><li>Conference held on 1–3 November 2026 in Cox's Bazar, Bangladesh.</li><li>Paper ID: IEEE_CSDE_2026_4822.</li></ul></article>
-            <article class="panel feature-card"><span class="card-mark">THESIS RESEARCH · ONGOING</span><h3>Text-Based Geopolitical Stance Classification of Online Comments</h3><p>Conducting NLP-based thesis research focused on identifying geopolitical stances in online discussions.</p><ul><li>Developing and organizing a text-based dataset for supervised stance classification.</li><li>Exploring Machine Learning, Deep Learning, and Transformer-based models.</li><li>Classifying comments into Pro-USA/Israel, Pro-Iran, and Neutral categories.</li></ul></article>
+            <article class="panel feature-card thesis-card"><span class="card-mark">THESIS RESEARCH · ONGOING</span><h3>Text-Based Geopolitical Stance Classification of YouTube Comments: USA–Israel & Iran Conflict</h3><p>Ongoing NLP thesis research on three-class stance classification using YouTube comments.</p><ul><li>Collected and consolidated 6,918 YouTube comments from multiple sources.</li><li>Coordinated five annotators and majority-vote labeling: Pro-USA/Israel, Pro-Iran and Neutral.</li><li>Performed text normalization, deduplication, class balancing and dataset quality auditing.</li><li>Developed six models: Logistic Regression, XGBoost, LSTM, BiLSTM, TextCNN and DistilBERT.</li><li>Applied hyperparameter tuning and 5-fold cross-validation; evaluated Accuracy, Precision, Recall, Macro F1-score and Cohen’s Kappa. DistilBERT achieved the strongest baseline performance.</li></ul></article>
           </div>
         </div>
       </section>
@@ -545,16 +682,37 @@
       <section class="slide" id="slide-9" aria-label="Certificates and achievements" aria-hidden="true">
         <div class="slide-inner">
           <div class="section-head"><div><p class="eyebrow">06 / Recognition</p><h2>Certificates & <em>achievements.</em></h2></div><span class="section-count">CV-LISTED HIGHLIGHTS</span></div>
-          <div class="achievement-grid">
-            <article class="panel achievement-main"><div><p class="small-label">Undergraduate academic result</p><div class="big-number">3.86</div><h3>CGPA out of 4.00</h3><p>International University of Business Agriculture and Technology (IUBAT), recorded up to 11 out of 12 semesters.</p></div><div class="pill-row"><span class="pill">Expected graduation 2027</span><span class="pill">CSE</span></div></article>
-            <div class="achievement-side">
-              <article class="panel achievement-item"><div class="achievement-icon">✓</div><div><h3>Volunteer · 2026</h3><p>English Carnival Quiz Competition (IUBAT) and National Tech Award 4.0.</p></div></article>
-              <article class="panel achievement-item"><div class="achievement-icon">2nd</div><div><h3>District-Level Science Quiz · 2nd Place</h3><p>National Museum of Science and Technology · 2017; also received Special Recognition at the central-level competition.</p></div></article>
-              <article class="panel achievement-item"><div class="achievement-icon">3rd</div><div><h3>Essay Writing · 3rd Place × 2</h3><p>Rabindra Jayanti Celebration, Pabna and International Mother Language Day, Bangladesh Shishu Academy · 2017.</p></div></article>
-              <article class="panel achievement-item"><div class="achievement-icon">18</div><div><h3>Bangladesh Physics Olympiad</h3><p>18th Position · Regional Round · Category B · 2019.</p></div></article>
+          <div class="certificates-layout">
+            <div class="certificate-grid">
+              <article class="panel certificate-card">
+                <div class="certificate-emblem"><span>EC</span></div>
+                <div class="certificate-copy">
+                  <span class="certificate-kicker">VOLUNTEER CERTIFICATE · 2026</span>
+                  <h3>English Carnival Quiz Competition</h3>
+                  <p>IUBAT · Event support and coordination</p>
+                  <span class="certificate-number">CERTIFICATE 01 / 02</span>
+                </div>
+              </article>
+              <article class="panel certificate-card">
+                <div class="certificate-emblem"><span>NT</span></div>
+                <div class="certificate-copy">
+                  <span class="certificate-kicker">VOLUNTEER CERTIFICATE · 2026</span>
+                  <h3>National Tech Award 4.0</h3>
+                  <p>Event operations and participant support</p>
+                  <span class="certificate-number">CERTIFICATE 02 / 02</span>
+                </div>
+              </article>
+            </div>
+            <div class="additional-recognition">
+              <div class="additional-head"><span>ADDITIONAL ACHIEVEMENTS</span><span>2017 — 2019</span></div>
+              <div class="additional-grid">
+                <div class="additional-item"><strong>2nd Place</strong><span>District-Level Science Quiz · 2017</span></div>
+                <div class="additional-item"><strong>Special Recognition</strong><span>Central-Level Science Quiz · 2017</span></div>
+                <div class="additional-item"><strong>3rd Place × 2</strong><span>Essay Writing Competitions · 2017</span></div>
+                <div class="additional-item"><strong>18th Position</strong><span>Bangladesh Physics Olympiad · 2019</span></div>
+              </div>
             </div>
           </div>
-          <p class="credential-note">Research presentation, volunteering and competition achievements are listed in the updated CV; no separate certificate titles are specified.</p>
         </div>
       </section>
 
