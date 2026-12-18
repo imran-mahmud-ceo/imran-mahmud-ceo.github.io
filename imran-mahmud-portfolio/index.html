@@ -196,8 +196,10 @@
     .achievement-main .big-number { font: 600 clamp(55px,8vw,100px)/.9 var(--head); letter-spacing: -.09em; color: var(--lime); }
     .achievement-main h3 { font-size: 21px; margin: 10px 0 5px; }
     .achievement-main p { color: var(--muted); font-size: 11px; line-height: 1.55; margin: 0; }
-    .achievement-side { display: grid; gap: 12px; }
-    .achievement-item { padding: 18px 20px; display: flex; align-items: center; gap: 15px; }
+    .achievement-side { display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .achievement-item { padding: 10px 14px; display: flex; align-items: center; gap: 12px; min-height: 0; }
+    .achievement-item h3 { font-size: 11px; line-height: 1.2; }
+    .achievement-item p { font-size: 8px; line-height: 1.35; }
     .achievement-icon { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px; display: grid; place-items: center; color: var(--lime); background: rgba(196,243,106,.09); border: 1px solid rgba(196,243,106,.2); font-size: 18px; }
     .achievement-item h3 { font-size: 13px; margin: 0 0 4px; }
     .achievement-item p { color: var(--muted); font-size: 9px; line-height: 1.45; margin: 0; }
@@ -533,8 +535,8 @@
         <div class="slide-inner">
           <div class="section-head"><div><p class="eyebrow">05 / Beyond coursework</p><h2>Research & <em>engagement.</em></h2></div><span class="section-count">RESEARCH · SERVICE</span></div>
           <div class="two-up">
-            <article class="panel feature-card"><span class="card-mark">RESEARCH / ONGOING</span><h3>Text-Based Geopolitical Stance Classification of Online Comments</h3><p>An NLP-based research project focused on identifying geopolitical stances in online discussions.</p><ul><li>Preparing and organizing a text-based dataset for supervised learning.</li><li>Exploring Machine Learning, Deep Learning, and Transformer-based models for text classification.</li><li>Focusing on classifying comments into Pro USA / Israel, Pro Iran, and Neutral categories.</li></ul></article>
-            <article class="panel feature-card"><span class="card-mark">EXTRACURRICULAR / CERTIFIED VOLUNTEER</span><h3>Event operations & volunteer service</h3><p>Supported event operations in collaboration with fellow volunteers and faculty members.</p><ul><li>Assisted with guest reception, participant registration, and crowd management.</li><li>Provided logistical support across quiz, debate, and presentation segments.</li><li>Demonstrated communication, teamwork, and problem-solving under tight event schedules.</li></ul></article>
+            <article class="panel feature-card"><span class="card-mark">PUBLISHED RESEARCH · CO-AUTHOR</span><h3>Explainable Lightweight Deep Learning for Plant Leaf Disease Detection Using MobileNet and Grad-CAM</h3><p>Co-author · IEEE CSDE 2026</p><ul><li>Presented at the 11th IEEE Asia-Pacific Conference on Computer Science and Data Engineering (CSDE 2026).</li><li>Conference held on 1–3 November 2026 in Cox's Bazar, Bangladesh.</li><li>Paper ID: IEEE_CSDE_2026_4822.</li></ul></article>
+            <article class="panel feature-card"><span class="card-mark">THESIS RESEARCH · ONGOING</span><h3>Text-Based Geopolitical Stance Classification of Online Comments</h3><p>Conducting NLP-based thesis research focused on identifying geopolitical stances in online discussions.</p><ul><li>Developing and organizing a text-based dataset for supervised stance classification.</li><li>Exploring Machine Learning, Deep Learning, and Transformer-based models.</li><li>Classifying comments into Pro-USA/Israel, Pro-Iran, and Neutral categories.</li></ul></article>
           </div>
         </div>
       </section>
@@ -546,12 +548,13 @@
           <div class="achievement-grid">
             <article class="panel achievement-main"><div><p class="small-label">Undergraduate academic result</p><div class="big-number">3.86</div><h3>CGPA out of 4.00</h3><p>International University of Business Agriculture and Technology (IUBAT), recorded up to 11 out of 12 semesters.</p></div><div class="pill-row"><span class="pill">Expected graduation 2027</span><span class="pill">CSE</span></div></article>
             <div class="achievement-side">
-              <article class="panel achievement-item"><div class="achievement-icon">✦</div><div><h3>HSC — GPA 5.00 / 5.00</h3><p>Notre Dame College, Dhaka · 2021</p></div></article>
-              <article class="panel achievement-item"><div class="achievement-icon">✦</div><div><h3>SSC — GPA 5.00 / 5.00</h3><p>Pabna Zilla School, Pabna · 2019</p></div></article>
-              <article class="panel achievement-item"><div class="achievement-icon">✓</div><div><h3>Certified Volunteer</h3><p>Extracurricular activity and event operations support, as listed in the CV.</p></div></article>
+              <article class="panel achievement-item"><div class="achievement-icon">✓</div><div><h3>Volunteer · 2026</h3><p>English Carnival Quiz Competition (IUBAT) and National Tech Award 4.0.</p></div></article>
+              <article class="panel achievement-item"><div class="achievement-icon">2nd</div><div><h3>District-Level Science Quiz · 2nd Place</h3><p>National Museum of Science and Technology · 2017; also received Special Recognition at the central-level competition.</p></div></article>
+              <article class="panel achievement-item"><div class="achievement-icon">3rd</div><div><h3>Essay Writing · 3rd Place × 2</h3><p>Rabindra Jayanti Celebration, Pabna and International Mother Language Day, Bangladesh Shishu Academy · 2017.</p></div></article>
+              <article class="panel achievement-item"><div class="achievement-icon">18</div><div><h3>Bangladesh Physics Olympiad</h3><p>18th Position · Regional Round · Category B · 2019.</p></div></article>
             </div>
           </div>
-          <p class="credential-note">The supplied CV does not specify separate certificate titles, issuing bodies, or dates beyond the Certified Volunteer entry.</p>
+          <p class="credential-note">Research presentation, volunteering and competition achievements are listed in the updated CV; no separate certificate titles are specified.</p>
         </div>
       </section>
 
@@ -581,11 +584,13 @@
           <div class="personal-layout">
             <article class="panel personal-card"><p class="small-label">Personal details</p><div class="personal-list">
               <div class="personal-row"><span>Full name</span><strong>Imran Mahmud</strong></div>
-              <div class="personal-row"><span>Date of birth</span><strong>24 January 2004</strong></div>
+              <div class="personal-row"><span>Date of birth</span><strong>20 January 2004</strong></div>
               <div class="personal-row"><span>Father's name</span><strong>Golam Faruk</strong></div>
               <div class="personal-row"><span>Mother's name</span><strong>Eva Khatun</strong></div>
               <div class="personal-row"><span>Gender</span><strong>Male</strong></div>
+              <div class="personal-row"><span>Blood group</span><strong>A Positive</strong></div>
               <div class="personal-row"><span>Nationality</span><strong>Bangladeshi</strong></div>
+              <div class="personal-row"><span>NID No.</span><strong>2419395690</strong></div>
               <div class="personal-row"><span>Religion</span><strong>Islam</strong></div>
               <div class="personal-row"><span>Marital status</span><strong>Unmarried</strong></div>
               <div class="personal-row"><span>Hobby</span><strong>Travelling</strong></div>
@@ -605,6 +610,7 @@
             <a class="panel contact-item" href="https://github.com/imran-mahmud-ceo" target="_blank" rel="noopener noreferrer"><span>GitHub</span><strong>imran-mahmud-ceo</strong><small>Explore repositories ↗</small></a>
             <a class="panel contact-item" href="tel:+8801303392175"><span>Phone · Primary</span><strong>+8801303392175</strong><small>Call primary number ↗</small></a>
             <a class="panel contact-item contact-phones" href="tel:+8801313885555"><span>Phone · Secondary</span><strong>+8801313885555</strong><small>Call secondary number ↗</small></a>
+            <a class="panel contact-item" href="https://imran-mahmud-ceo.github.io/" target="_blank" rel="noopener noreferrer"><span>Portfolio</span><strong>imran-mahmud-ceo.github.io</strong><small>Visit portfolio ↗</small></a>
           </div>
         </div>
       </section>
